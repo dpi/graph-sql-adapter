@@ -9,6 +9,7 @@ use Dpi\Graph\Adapter\Bridge\Doctrine;
 use Dpi\Graph\AdapterGraphStore;
 use Dpi\Graph\Algorithm;
 use Dpi\Graph\Id;
+use Dpi\Graph\Props;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -46,8 +47,8 @@ final class SqlAdapterFrontierTest extends SqlAdapterTest
     {
         $store = new AdapterGraphStore(new Doctrine\SqlAdapter(DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true])));
         $store->ensureSchema();
-        $store->upsertNode(Id\NodeId::of('A'));
-        $store->upsertNode(Id\NodeId::of('B'));
+        $store->upsertNode(Id\NodeId::of('A'), Props\NodeProps::of());
+        $store->upsertNode(Id\NodeId::of('B'), Props\NodeProps::of());
         $store->algorithm(Algorithm\FewestHops\FewestHops::class)->find(new Algorithm\FewestHops\FewestHopsQuery(
             from: Id\NodeId::of('A'),
             to: Id\NodeId::of('B'),
