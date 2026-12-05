@@ -1,0 +1,27 @@
+{
+    "name": "dpi/graph-sql-adapter",
+    "description": "The SQL adapter for dpi/graph-core, through Doctrine DBAL: mysql://, postgresql:// and sqlite:// connections",
+    "type": "library",
+    "license": "BSD-3-Clause",
+    "require": {
+        "php": ">=8.5",
+        "doctrine/dbal": "^4.5",
+        "dpi/graph-core": "^0.1",
+        "psr/cache": "^2 || ^3",
+        "symfony/stopwatch": "^7.4 || ^8.0",
+        "thecodingmachine/safe": "^3.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Dpi\\Graph\\Adapter\\Bridge\\Doctrine\\": ""
+        },
+        "exclude-from-classmap": [
+            "/Tests/"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    }
+}
