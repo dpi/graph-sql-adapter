@@ -94,7 +94,7 @@ final class SqlAdapter implements Adapter\GraphAdapterInterface, Adapter\Profile
      * from the namespace, the index graph_<namespace>_saved_path_steps_node,
      * fits the PostgreSQL limit of 63 characters.
      */
-    public const NAMESPACE = '/^[a-z][a-z0-9_]{0,31}$/';
+    public const NAMESPACE_PATTERN = '/^[a-z][a-z0-9_]{0,31}$/';
     private const NAMESPACE_RULE = 'a lower-case letter then up to 31 lower-case letters, digits or underscores';
 
     private ?Profile\GraphLoad $lastLoad = null;
@@ -130,7 +130,7 @@ final class SqlAdapter implements Adapter\GraphAdapterInterface, Adapter\Profile
         private readonly ?string $namespace = null,
     ) {
         $this->loading = $loading ?? (null !== $cache ? Loading::Full : Loading::Frontier);
-        $this->prefix = 'graph_' . (null === Adapter\Storage\GraphNamespace::check($namespace, self::NAMESPACE, self::NAMESPACE_RULE) ? '' : $namespace . '_');
+        $this->prefix = 'graph_' . (null === Adapter\Storage\GraphNamespace::check($namespace, self::NAMESPACE_PATTERN, self::NAMESPACE_RULE) ? '' : $namespace . '_');
         $this->nodeTable = $this->prefix . 'nodes';
         $this->edgeTable = $this->prefix . 'edges';
         $this->pathTable = $this->prefix . 'saved_paths';
@@ -278,7 +278,7 @@ final class SqlAdapter implements Adapter\GraphAdapterInterface, Adapter\Profile
 
     public function acceptsNamespace(string $namespace): bool
     {
-        return 1 === preg_match(self::NAMESPACE, $namespace);
+        return 1 === preg_match(self::NAMESPACE_PATTERN, $namespace);
     }
 
     /**
@@ -289,7 +289,7 @@ final class SqlAdapter implements Adapter\GraphAdapterInterface, Adapter\Profile
         return Adapter\Storage\GraphNamespace::extract(
             array_map(static fn (OptionallyQualifiedName $name): string => strtolower($name->getUnqualifiedName()->getValue()), $this->db->createSchemaManager()->introspectTableNames()),
             '/^graph_(.+)_nodes$/',
-            self::NAMESPACE,
+            self::NAMESPACE_PATTERN,
         );
     }
 
