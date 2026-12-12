@@ -841,7 +841,7 @@ final class SqlAdapter implements Adapter\GraphAdapterInterface, Adapter\Profile
         $edgeProps = $scope->needsEdgeProps();
         $nodeProps = $scope->needsNodeProps();
         $reverse = Traversal\Direction::In === $scope->direction;
-        [$near, $far] = $reverse ? ['to_id', 'from_id'] : ['from_id', 'to_id'];
+        $far = $reverse ? 'from_id' : 'to_id';
         // The keys the CTE walks along, and the joined nodes. The node at the
         // far end has the properties the filter tests.
         [$nearKey, $farKey, $nearNode, $farNode] = $reverse ? ['toKey', 'fromKey', 't', 'f'] : ['fromKey', 'toKey', 'f', 't'];
